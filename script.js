@@ -178,6 +178,21 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Project detail panel: tap to toggle on touch devices
     const detailCards = document.querySelectorAll('.project-card.has-detail');
+
+    // Open the panel on the right when there is room, else on the left, else below
+    function placeDetails() {
+        const viewport = document.documentElement.clientWidth;
+        detailCards.forEach(card => {
+            const left = card.offsetLeft + card.offsetParent.getBoundingClientRect().left;
+            const width = card.offsetWidth;
+            card.classList.remove('detail-left', 'detail-below');
+            if (left + width * 2 <= viewport - 8) return;
+            card.classList.add(left - width >= 8 ? 'detail-left' : 'detail-below');
+        });
+    }
+    placeDetails();
+    window.addEventListener('load', placeDetails);
+    window.addEventListener('resize', placeDetails);
     detailCards.forEach(card => {
         card.addEventListener('click', function(e) {
             if (e.target.closest('a')) return;

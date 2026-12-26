@@ -65,34 +65,35 @@ section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
 .project-label::after { content: ''; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.8); }
 .project-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .project-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); }
-.project-card { position: relative; overflow: visible; }
+.project-card { position: relative; overflow: visible; display: flex; flex-direction: column; }
 .project-image { border-radius: 15px 15px 0 0; }
 
-/* Project detail (hover / focus / tap) */
+/* Project detail (hover / focus / tap): opens beside the card, below it on narrow screens */
 .project-card.has-detail { cursor: pointer; outline: none; }
-.project-card.has-detail .project-content::after { content: '상세 보기 ▾'; display: block; text-align: center; font-size: 0.85rem; font-weight: 600; color: #4a6fa5; margin-top: 1rem; }
-.project-detail { position: absolute; top: 100%; left: 0; right: 0; background: white; border-top: 1px solid #e1e8ed; border-radius: 0 0 15px 15px; box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2); padding: 1.2rem 1.5rem; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; cursor: default; }
+.project-card.has-detail .project-content::after { content: '+ 상세 보기'; display: block; text-align: center; font-size: 0.85rem; font-weight: 600; color: #4a6fa5; margin-top: 1rem; }
+.project-detail { position: absolute; top: 0; left: 100%; width: 100%; min-height: 100%; background: white; border-left: 1px solid #e1e8ed; border-radius: 0 15px 15px 0; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2); padding: 1.5rem; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; cursor: default; }
 .project-detail ul { padding-left: 1.1rem; }
-.project-detail li { color: #555; font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.6rem; word-break: keep-all; }
+.project-detail li { color: #555; font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.8rem; word-break: keep-all; }
 .project-detail li:last-child { margin-bottom: 0; }
 .project-detail strong { color: #2c3e50; }
-.project-card.has-detail:hover, .project-card.has-detail:focus-within, .project-card.has-detail.open { z-index: 20; border-radius: 15px 15px 0 0; }
+.project-card.has-detail:hover, .project-card.has-detail:focus-within, .project-card.has-detail.open { z-index: 20; border-radius: 15px 0 0 15px; }
+.project-card.has-detail:hover .project-image, .project-card.has-detail:focus-within .project-image, .project-card.has-detail.open .project-image { border-radius: 15px 0 0 0; }
 .project-card.has-detail:hover .project-detail, .project-card.has-detail:focus-within .project-detail, .project-card.has-detail.open .project-detail { opacity: 1; visibility: visible; }
+/* left side (set by script when there is no room on the right) */
+.project-card.detail-left .project-detail { left: auto; right: 100%; border-left: none; border-right: 1px solid #e1e8ed; border-radius: 15px 0 0 15px; }
+.project-card.detail-left:hover, .project-card.detail-left:focus-within, .project-card.detail-left.open { border-radius: 0 15px 15px 0; }
+.project-card.detail-left:hover .project-image, .project-card.detail-left:focus-within .project-image, .project-card.detail-left.open .project-image { border-radius: 0 15px 0 0; }
+/* below (no room on either side) */
+.project-card.detail-below .project-detail { top: 100%; left: 0; right: 0; width: auto; min-height: 0; border-left: none; border-top: 1px solid #e1e8ed; border-radius: 0 0 15px 15px; }
+.project-card.detail-below:hover, .project-card.detail-below:focus-within, .project-card.detail-below.open { border-radius: 15px 15px 0 0; }
+.project-card.detail-below:hover .project-image, .project-card.detail-below:focus-within .project-image, .project-card.detail-below.open .project-image { border-radius: 15px 15px 0 0; }
 .project-image { background: linear-gradient(135deg, #4a6fa5 0%, #5ba3c7 100%); height: 150px; display: flex; align-items: center; justify-content: center; color: white; overflow: hidden; }
 .project-image.white{ background: white; height: 150px; display: flex; align-items: center; justify-content: center; color: white; overflow: hidden; }
 .project-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.project-content { padding: 1.5rem; height: 400px; display: flex; flex-direction: column; justify-content: space-between; }
+.project-content { padding: 1.5rem; flex: 1; min-height: 320px; display: flex; flex-direction: column; justify-content: space-between; }
 .project-content h4 { font-size: 1.4rem; margin-bottom: 1rem; color: #2c3e50; flex-shrink: 0; word-break: keep-all; }
-.project-description { flex: 1; margin-bottom: 3rem; min-height: 4.8em; overflow: visible; display: block; }
+.project-description { flex: 1; margin-bottom: 1rem; min-height: 4.8em; overflow: visible; display: block; }
 .project-content p { color: #666; margin-bottom: 1rem; line-height: 1.6; }
-
-/* Progress Bar */
-.progress-section { margin: 1.5rem 0; }
-.progress-label { display: block; font-size: 0.9rem; font-weight: 600; color: #34495e; margin-bottom: 0.5rem; letter-spacing: 0.3px; }
-.progress-bar { background: #e1e8ed; border-radius: 10px; height: 10px; position: relative; overflow: hidden; }
-.progress { height: 100%; background: linear-gradient(90deg, #4a6fa5 0%, #5ba3c7 100%); border-radius: 10px; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; color: white; font-size: 0.8rem; font-weight: bold; transition: width 0.8s ease; position: relative; }
-.progress::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent); animation: shimmer 2s infinite; }
-@keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 .project-links { display: flex; gap: 1rem; margin-top: 1rem; }
 .project-link { flex: 1; padding: 10px 20px; background: linear-gradient(135deg, #4a6fa5, #5ba3c7); color: white; text-decoration: none; border-radius: 25px; font-size: 0.9rem; font-weight: 500; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(74, 111, 165, 0.3); text-align: center; }
 .project-link.wide { width: 100%; }
