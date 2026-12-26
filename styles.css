@@ -33,13 +33,13 @@ section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
 /* Experience Section */
 .exp-item { border-left: 3px solid #4a6fa5; padding: 0 0 1rem 2rem; margin-bottom: 2.5rem; position: relative; }
 .exp-item::before { content: ''; position: absolute; left: -9px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: #5ba3c7; border: 3px solid white; box-shadow: 0 0 0 2px #4a6fa5; }
-.exp-title { font-size: 1.6rem; color: #2c3e50; margin-bottom: 1.5rem; }
-.exp-group { background: #f8f9fa; border-radius: 10px; padding: 1.5rem 1.8rem; margin-bottom: 1.2rem; }
-.exp-group h4 { font-size: 1.15rem; color: #4a6fa5; margin-bottom: 0.8rem; }
-.exp-group ul { padding-left: 1.2rem; }
-.exp-group li { color: #555; margin-bottom: 0.6rem; line-height: 1.7; word-break: keep-all; }
-.exp-group li:last-child { margin-bottom: 0; }
-.exp-group strong { color: #2c3e50; }
+.exp-title { font-size: 1.6rem; color: #2c3e50; margin-bottom: 0.8rem; }
+.exp-summary { font-size: 1.05rem; color: #555; margin-bottom: 1rem; word-break: keep-all; }
+.exp-highlights { padding-left: 1.2rem; }
+.exp-highlights li { color: #555; margin-bottom: 0.5rem; line-height: 1.7; word-break: keep-all; }
+.exp-highlights strong { color: #2c3e50; }
+.exp-more { text-align: center; color: #666; }
+.exp-more a { color: #4a6fa5; font-weight: 600; }
 .exp-badge { display: inline-block; font-size: 0.75rem; font-weight: 600; color: white; background: #5ba3c7; border-radius: 12px; padding: 2px 10px; margin-left: 0.4rem; vertical-align: middle; }
 
 /* Skills Section */
@@ -65,11 +65,24 @@ section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
 .project-label::after { content: ''; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.8); }
 .project-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
 .project-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15); }
+.project-card { position: relative; overflow: visible; }
+.project-image { border-radius: 15px 15px 0 0; }
+
+/* Project detail (hover / focus / tap) */
+.project-card.has-detail { cursor: pointer; outline: none; }
+.project-card.has-detail .project-content::after { content: '상세 보기 ▾'; display: block; text-align: center; font-size: 0.85rem; font-weight: 600; color: #4a6fa5; margin-top: 1rem; }
+.project-detail { position: absolute; top: 100%; left: 0; right: 0; background: white; border-top: 1px solid #e1e8ed; border-radius: 0 0 15px 15px; box-shadow: 0 25px 40px rgba(0, 0, 0, 0.2); padding: 1.2rem 1.5rem; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s ease; cursor: default; }
+.project-detail ul { padding-left: 1.1rem; }
+.project-detail li { color: #555; font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.6rem; word-break: keep-all; }
+.project-detail li:last-child { margin-bottom: 0; }
+.project-detail strong { color: #2c3e50; }
+.project-card.has-detail:hover, .project-card.has-detail:focus-within, .project-card.has-detail.open { z-index: 20; border-radius: 15px 15px 0 0; }
+.project-card.has-detail:hover .project-detail, .project-card.has-detail:focus-within .project-detail, .project-card.has-detail.open .project-detail { opacity: 1; visibility: visible; }
 .project-image { background: linear-gradient(135deg, #4a6fa5 0%, #5ba3c7 100%); height: 150px; display: flex; align-items: center; justify-content: center; color: white; overflow: hidden; }
 .project-image.white{ background: white; height: 150px; display: flex; align-items: center; justify-content: center; color: white; overflow: hidden; }
 .project-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .project-content { padding: 1.5rem; height: 400px; display: flex; flex-direction: column; justify-content: space-between; }
-.project-content h4 { font-size: 1.4rem; margin-bottom: 1rem; color: #2c3e50; flex-shrink: 0; }
+.project-content h4 { font-size: 1.4rem; margin-bottom: 1rem; color: #2c3e50; flex-shrink: 0; word-break: keep-all; }
 .project-description { flex: 1; margin-bottom: 3rem; min-height: 4.8em; overflow: visible; display: block; }
 .project-content p { color: #666; margin-bottom: 1rem; line-height: 1.6; }
 
@@ -120,7 +133,6 @@ footer { background: #2c3e50; color: white; text-align: center; padding: 2rem 5%
     .contact-content { grid-template-columns: 1fr; }
     .about-text { text-align: left; }
     .exp-item { padding-left: 1.2rem; }
-    .exp-group { padding: 1.2rem; }
     .section-title { font-size: 2rem; }
     section { padding: 60px 5%; }
 }

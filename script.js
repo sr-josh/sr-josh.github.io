@@ -176,6 +176,22 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
+    // Project detail panel: tap to toggle on touch devices
+    const detailCards = document.querySelectorAll('.project-card.has-detail');
+    detailCards.forEach(card => {
+        card.addEventListener('click', function(e) {
+            if (e.target.closest('a')) return;
+            const wasOpen = this.classList.contains('open');
+            detailCards.forEach(c => c.classList.remove('open'));
+            if (!wasOpen) this.classList.add('open');
+        });
+    });
+    document.addEventListener('click', function(e) {
+        if (!e.target.closest('.project-card.has-detail')) {
+            detailCards.forEach(c => c.classList.remove('open'));
+        }
+    });
+
     // Add scroll-to-top button
     const scrollToTopBtn = document.createElement('button');
     scrollToTopBtn.innerHTML = '↑';
