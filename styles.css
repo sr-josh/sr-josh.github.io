@@ -30,6 +30,18 @@ section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
 .about-text h3 { font-size: 1.8rem; margin-bottom: 1rem; color: #2c3e50; }
 .about-text p { font-size: 1.1rem; margin-bottom: 1.5rem; color: #666; }
 
+/* Experience Section */
+.exp-item { border-left: 3px solid #4a6fa5; padding: 0 0 1rem 2rem; margin-bottom: 2.5rem; position: relative; }
+.exp-item::before { content: ''; position: absolute; left: -9px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: #5ba3c7; border: 3px solid white; box-shadow: 0 0 0 2px #4a6fa5; }
+.exp-title { font-size: 1.6rem; color: #2c3e50; margin-bottom: 1.5rem; }
+.exp-group { background: #f8f9fa; border-radius: 10px; padding: 1.5rem 1.8rem; margin-bottom: 1.2rem; }
+.exp-group h4 { font-size: 1.15rem; color: #4a6fa5; margin-bottom: 0.8rem; }
+.exp-group ul { padding-left: 1.2rem; }
+.exp-group li { color: #555; margin-bottom: 0.6rem; line-height: 1.7; word-break: keep-all; }
+.exp-group li:last-child { margin-bottom: 0; }
+.exp-group strong { color: #2c3e50; }
+.exp-badge { display: inline-block; font-size: 0.75rem; font-weight: 600; color: white; background: #5ba3c7; border-radius: 12px; padding: 2px 10px; margin-left: 0.4rem; vertical-align: middle; }
+
 /* Skills Section */
 .skills-category { margin-bottom: 3rem; }
 .skills-subtitle { font-size: 1.5rem; color: #2c3e50; margin-bottom: 2rem; text-align: center; position: relative; padding-bottom: 1rem; }
@@ -106,6 +118,9 @@ footer { background: #2c3e50; color: white; text-align: center; padding: 2rem 5%
     .hero-content p { font-size: 1.1rem; }
     .about-content { grid-template-columns: 1fr; text-align: center; }
     .contact-content { grid-template-columns: 1fr; }
+    .about-text { text-align: left; }
+    .exp-item { padding-left: 1.2rem; }
+    .exp-group { padding: 1.2rem; }
     .section-title { font-size: 2rem; }
     section { padding: 60px 5%; }
 }
